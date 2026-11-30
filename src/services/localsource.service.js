@@ -74,7 +74,7 @@ function getAccount(data){
   if(!compte){
     return{error : 1, status : 404, data: 'pas de compte associé à ce numéro'}
   }
-  const copieData = JSON.parse(JSON.stringify(compte))
+  const copieData = JSON.parse(JSON.stringify(compte)) // faire une copie
   return{error : 0, status : 200, data : copieData}
 }
 
@@ -95,6 +95,22 @@ function getAccountTransactions(number) {
   let transacs = transactions.filter(e => e.account === compte._id)
   return{error : 0, status : 200, data: transacs }
   // A COMPLETER
+}
+
+function getTransactions(data){
+  if(!data.idAccount){
+    return{error : 1, status : 404, data : 'pas de données associées au compte'}
+  }
+  let compte = bankaccounts.find(e => e._id === data.idAccount)
+  if(!compte){
+    return{error: 1, status : 404, data : 'id de compte invalide'}
+  }
+  let transacs = transactions.filter(e => e.account === compte._id)
+  if(transacs.length === 0){
+    return{error: 1, status : 404, data : 'pas de transactions associées à ce compte'}
+  }
+  const copieTransac = JSON.parse(JSON.stringify(transacs)) // faire une copie
+  return{error : 0, status : 200, data : copieTransac}
 }
 
 export default{
