@@ -10,64 +10,41 @@ import ShopPay from "@/views/ShopPay.vue";
 
 
 const routes = [
-    // route pour afficher la liste des virus
-  {
-    path: '/shop/items',
-    name: 'shopitems',
-    component: VirusesView
-  },
   {
     path: '/shop',
     name: 'shop',
-    component: ShopView
+    component: ShopView,
+    children: [
+      {
+        path: 'home', // reviens a /shop/home
+        alias: '',
+        name: 'shophome',
+        components: { shopmain: ShopHome }
+      },
+      {
+        path: 'login',
+        name: 'shoplogin',
+        components: { shopmain: ShopLogin }
+      },
+      {
+        path: 'buy',
+        name: 'shopbuy',
+        components: { shopmain: ShopBuy }
+      },
+      {
+        path: 'orders',
+        name: 'shoporders',
+        components: { shopmain: ShopOrders }
+      },
+      {
+        path: 'pay/:orderId',
+        name: 'shoppay',
+        components: { shopmain: ShopPay },
+        props: { shopmain: route => ({ orderUuid: route.params.orderId }) }
+      },
+    ]
   },
-  {
-    path: '/shop/home',
-    name: 'shop home',
-    component: ShopHome,
-    alias: '/shop'
-  },
-  {
-    path: '/shop/login',
-    name: 'shop login',
-    component: ShopLogin,
-  },
-  {
-    path: '/shop/buy',
-    name: 'shopbuy',
-    component: ShopBuy,
-  },
-  {
-    path: '/shop/orders',
-    name: 'shoporders',
-    component: ShopOrders,
-  },
-  {
-    path: '/shop/orders/:id',
-    name: 'shoporder',
-    component: ShopOrders,
-  },
-  {
-    path: '/shop/orders/:orderid',
-    name: 'shoporder',
-    component: ShopPay,
-  },
-    // route pour se loguer
-  {
-    path: '/shop/login',
-    name: 'shoplogin',
-    // import dynamique du composant, plutôt qu'en début de fichier, comme la 1ère route.
-    component: () => import('@/views/ShopLoginView.vue')
-  },
-  {
-    path: '/bank/account',
-    name: 'bankaccount',
-    // import dynamique du composant, plutôt qu'en début de fichier, comme la 1ère route.
-    component: () => import('@/views/BankAccountView.vue')
-  },
-    // route pour accéder au compte bancaire
-    // A COMPLETER
-
+  { path: '/bank/account', name: 'bankaccount', component: () => import('@/views/BankAccountView.vue') },
 ]
 
 const router = createRouter({

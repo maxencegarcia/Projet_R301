@@ -31,6 +31,7 @@ async function shopLogin(data) {
   }
     // NB: le catch n'aura lieu que pour des requête vers l'API, s'il y a une erreur réseau
   catch(err) {
+    console.error(err)
     response = {error: 1, status: 404, data: 'erreur réseau, impossible de se loguer'  }
   }
   return response

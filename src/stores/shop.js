@@ -9,13 +9,17 @@ export const useShopStore = defineStore('shop', () => {
   const shopUser = ref(null)
 
   async function shopLogin(data) {
-    console.log('login');
+    console.log('login')
     let response = await ShopService.shopLogin(data)
+
     if (response.error === 0) {
       shopUser.value = response.data
+      return true
     }
     else {
+      shopUser.value = null
       console.log(response.data)
+      return false
     }
   }
 

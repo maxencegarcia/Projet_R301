@@ -1,5 +1,7 @@
+import bcrypt from 'bcryptjs'
 import { items, shopusers, bankaccounts, transactions } from '@/datasource/data.js'
 import {v4 as uuidv4} from 'uuid'
+import router from "@/router/index.js";
 /* Les fonctions ci-dessous doivent mimer ce que renvoie l'API en fonction des requêtes possibles.
 
   Dans certains cas, ces fonctions vont avoir des paramètres afin de filtrer les données qui se trouvent dans data.js
@@ -21,6 +23,9 @@ function shopLogin(data) {
   if ((!data.login) || (!data.password)) return {error: 1, status: 404, data: 'aucun login/pass fourni'}
   // pour simplifier : test uniquement le login
   let user = shopusers.find(e => e.login === data.login)
+  if (!user || !bcrypt.compareSync(data.password, user.password)) {
+    return {error: 1, status: 404, data: 'login ou password incorrect jsp lequel'}
+  }
   if (!user) return {error: 1, status: 404, data: 'login/pass incorrect'}
   // générer un uuid de session pour l'utilisateur si non existant
   if (!user.session) {
@@ -34,6 +39,7 @@ function shopLogin(data) {
     email: user.email,
     session: user.session
   }
+  router.push('/shop/buy')
   return {error: 0, status: 200, data: u}
 }
 
