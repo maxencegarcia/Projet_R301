@@ -8,7 +8,7 @@
   />
 
    <h1>Welcome to DrMad app</h1>
-    <router-view></router-view>
+  <router-view></router-view>
 </template>
 
 <script setup>

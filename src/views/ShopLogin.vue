@@ -29,7 +29,7 @@ async function onLogin() {
   })
 
   if (success) {
-    router.push('/')
+    router.push('/shop/buy')
   }
   else {
     showError.value = true
