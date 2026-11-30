@@ -65,6 +65,19 @@ function getAccountAmount(number) {
   // A COMPLETER
 }
 
+function getAccount(data){
+  console.log('reçu dans localsource: ', data)
+  if(!data.number){
+    return{error : 1, status: 404, data : 'pas de data associé au numéro de compte'}
+  }
+  let compte = bankaccounts.find(e => e.number === data.number)
+  if(!compte){
+    return{error : 1, status : 404, data: 'pas de compte associé à ce numéro'}
+  }
+  const copieData = JSON.parse(JSON.stringify(compte))
+  return{error : 0, status : 200, data : copieData}
+}
+
 /**
  * Si un n° est fourni et qu'il correspond à un compte existant, getAccountTransactions() renvoie uniquement le solde
  * du compte, sinon un texte d'erreur.
@@ -89,4 +102,5 @@ export default{
   getAllViruses,
   getAccountAmount,
   getAccountTransactions,
+  getAccount,
 }
