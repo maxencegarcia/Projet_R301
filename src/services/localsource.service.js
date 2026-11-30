@@ -113,10 +113,30 @@ function getTransactions(data){
   return{error : 0, status : 200, data : copieTransac}
 }
 
+function createWithdraw(data){
+  let compte = bankaccounts.find(e=> e._id === data.idAccount)
+  if(!compte){
+    return{error: 1, status : 404, data : 'id de compte invalide'}
+  }
+  //créer la nouvelle transac (format de data.js)
+  let transac = {
+    _id: uuidv4(),
+    amount: data.amount *-1,
+    account: compte._id,
+    date: {$date: new Date().toISOString()},
+    uuid: uuidv4()
+  }
+  transactions.push(transac)
+  compte.amount = compte.amount + transac.amount //+ car amount est négatif
+
+  return{error: 0, status: 200, data: {uuid: transac.uuid, amount: compte.amount}}
+}
+
 export default{
   shopLogin,
   getAllViruses,
   getAccountAmount,
   getAccountTransactions,
   getAccount,
+  getTransactions,
 }
